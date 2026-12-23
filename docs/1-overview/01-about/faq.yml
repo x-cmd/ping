@@ -4,16 +4,37 @@ data:
   - name:
       en: "Why one ping is not enough"
       cn: "为什么一次 ping 不够"
+      es: "Por qué no basta con un solo ping"
+      ja: "ping 1回では足りない理由"
+      de: "Warum ein einziger Ping nicht reicht"
+      ko: "ping 한 번으로는 부족한 이유"
+      pl: "Dlaczego jeden ping nie wystarczy"
+      pt-br: "Por que um único ping não basta"
+      pt-pt: "Porque um único ping não chega"
     qa:
       - id: why-many-probes
         question:
           en: "Why measure from many probes instead of just my own machine?"
           cn: "为什么要从多个探针测，而不是只从自己机器测？"
+          es: "¿Por qué medir desde muchas sondas y no solo desde mi propia máquina?"
+          ja: "自分のマシン1台ではなく、多数のプローブから測定するのはなぜですか？"
+          de: "Warum von vielen Probes messen statt nur von meinem eigenen Rechner?"
+          ko: "내 컴퓨터 한 대가 아니라 여러 프로브에서 측정하는 이유는 무엇입니까?"
+          pl: "Po co mierzyć z wielu sond, a nie tylko z własnej maszyny?"
+          pt-br: "Por que medir a partir de várias sondas em vez de só da minha própria máquina?"
+          pt-pt: "Porquê medir a partir de muitas sondas em vez de apenas a partir da minha própria máquina?"
         answer:
           en: >
             Because one vantage point tells you one thing: how far your network is from the target. From Frankfurt, 1.1.1.1 answered in under 1 ms; from Buffalo the same second answered in 12 ms. Both were true at the same moment. Only a multi-probe measurement separates "it is slow here" from "it is slow everywhere" — and it changes what the data is a sample of, from one path out of many to the distribution of paths.
           cn: >
             因为一个观测点只能说明一件事：你的网络离目标有多远。从法兰克福测 1.1.1.1 不到 1 ms，从布法罗测同一秒是 12 ms。同一时刻两者都成立。只有多点测量才能把「我这边慢」和「大家都慢」分开 —— 它改变的是这份数据在给谁做样本：从千万条路径中的一条，变成路径的分布。
+          es: "Porque un único punto de observación te dice una sola cosa: lo lejos que está tu red del destino. Desde Fráncfort, 1.1.1.1 respondía en menos de 1 ms; desde Buffalo, en ese mismo segundo, respondía en 12 ms. Las dos cosas eran ciertas en el mismo instante. Solo una medición con varias sondas distingue entre «aquí va lento» y «va lento en todas partes», y cambia aquello de lo que los datos son una muestra: de una ruta entre muchas a la distribución de las rutas."
+          ja: "1つの観測点から分かるのは、自分のネットワークが対象からどれだけ離れているかという1点だけだからです。1.1.1.1 はフランクフルトからは 1 ms 未満で応答しましたが、バッファローからは同じ瞬間に 12 ms かかりました。どちらも同時点の事実です。「ここでは遅い」と「どこでも遅い」を切り分けられるのは、複数プローブによる測定だけです。さらに、データが何のサンプルなのかも変わります。数ある経路のうちの1本ではなく、経路の分布のサンプルになるのです。"
+          de: "Weil ein einzelner Messpunkt nur eines verrät: wie weit Ihr Netz vom Ziel entfernt ist. Von Frankfurt aus antwortete 1.1.1.1 in unter 1 ms; von Buffalo aus dauerte es in derselben Sekunde 12 ms. Beides traf im selben Moment zu. Erst eine Messung mit mehreren Probes unterscheidet „hier ist es langsam“ von „es ist überall langsam“ – und sie ändert, wovon die Daten eine Stichprobe sind: nicht mehr von einem Pfad unter vielen, sondern von der Verteilung der Pfade."
+          ko: "관측 지점 하나가 알려 주는 것은 하나뿐이기 때문입니다. 바로 내 네트워크가 대상에서 얼마나 떨어져 있는지입니다. 1.1.1.1은 프랑크푸르트에서는 1 ms 미만에 응답했지만, 같은 순간 버펄로에서는 12 ms 만에 응답했습니다. 두 결과는 동시에 모두 사실이었습니다. \"여기서 느리다\"와 \"어디서나 느리다\"를 구분할 수 있는 것은 멀티 프로브 측정뿐입니다. 또한 이렇게 하면 데이터가 대표하는 표본 자체가 달라져, 수많은 경로 중 하나가 아니라 경로의 분포를 보여 주게 됩니다."
+          pl: "Bo jeden punkt obserwacyjny mówi Ci tylko jedno: jak daleko Twoja sieć jest od celu. Z Frankfurtu 1.1.1.1 odpowiedział w czasie poniżej 1 ms, a z Buffalo w tej samej sekundzie — w 12 ms. Obie wartości były prawdziwe w tym samym momencie. Dopiero pomiar z wielu sond pozwala odróżnić „tutaj jest wolno” od „wszędzie jest wolno” — i zmienia to, czego próbką są dane: zamiast jednej ścieżki z wielu dostajesz rozkład ścieżek."
+          pt-br: "Porque um único ponto de observação diz uma coisa só: a que distância a sua rede está do alvo. A partir de Frankfurt, 1.1.1.1 respondeu em menos de 1 ms; a partir de Buffalo, no mesmo segundo, respondeu em 12 ms. As duas coisas eram verdade no mesmo instante. Só uma medição com várias sondas separa \"está lento aqui\" de \"está lento em todo lugar\" — e muda aquilo de que os dados são uma amostra: de um caminho entre muitos para a distribuição dos caminhos."
+          pt-pt: "Porque um único ponto de observação diz-te uma única coisa: a que distância está a tua rede do destino. A partir de Frankfurt, 1.1.1.1 respondeu em menos de 1 ms; a partir de Buffalo, no mesmo segundo, respondeu em 12 ms. Ambos os valores eram verdadeiros no mesmo instante. Só uma medição com várias sondas permite distinguir «aqui está lento» de «está lento em todo o lado» — e muda aquilo de que os dados são uma amostra: de um caminho entre muitos para a distribuição dos caminhos."
         confidence: 10
         reference:
           - docs/1-overview/01-about/en.md
