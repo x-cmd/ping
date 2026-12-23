@@ -4,16 +4,37 @@ data:
   - name:
       en: "Round-trip time, by probe"
       cn: "按探针看往返时延"
+      es: "Tiempo de ida y vuelta, por sonda"
+      ja: "プローブ別のラウンドトリップ時間"
+      de: "Round-Trip-Time pro Probe"
+      ko: "프로브별 왕복 시간"
+      pl: "Czas RTT według sondy"
+      pt-br: "Tempo de ida e volta, por sonda"
+      pt-pt: "Tempo de ida e volta, por sonda"
     qa:
       - id: why-is-buffalo-slow
         question:
           en: "Why is Buffalo 12 ms when Tokyo is 1.3 ms?"
           cn: "为什么布法罗 12 ms 而东京只有 1.3 ms？"
+          es: "¿Por qué Buffalo está a 12 ms y Tokio a 1,3 ms?"
+          ja: "東京は 1.3 ms なのに、なぜバッファローは 12 ms なのですか？"
+          de: "Warum braucht Buffalo 12 ms, Tokio aber nur 1,3 ms?"
+          ko: "도쿄는 1.3 ms인데 버펄로는 왜 12 ms입니까?"
+          pl: "Dlaczego z Buffalo to 12 ms, skoro z Tokio 1,3 ms?"
+          pt-br: "Por que Buffalo dá 12 ms quando Tóquio dá 1,3 ms?"
+          pt-pt: "Porque é que Buffalo regista 12 ms quando Tóquio regista 1,3 ms?"
         answer:
           en: >
             1.1.1.1 is anycast, so the measurement is really "distance to the nearest Cloudflare point". Buffalo's HostPapa network lands on a Cloudflare edge that is simply far away — a routing and peering fact, not a property of the target. Geography does not explain it either: Falkenstein and Nuremberg sit at 4–6 ms while Frankfurt, a couple of hundred kilometres away, is under 1 ms. The gap between German cities is peering, not distance.
           cn: >
             1.1.1.1 是 anycast，所以实际测的是「到最近 Cloudflare 节点的物理距离」。布法罗的 HostPapa 网络恰好落在了一个很远的 Cloudflare 边缘节点上——这是路由与互联的事实，跟目标本身无关。地理也解释不了：Falkenstein 和 Nuremberg 在 4–6 ms，而几百公里外的法兰克福不到 1 ms。德国这几座城市之间的差距来自互联，不是距离。
+          es: "1.1.1.1 es anycast, así que lo que se mide en realidad es la «distancia al punto de Cloudflare más cercano». La red de HostPapa en Buffalo va a parar a un nodo edge de Cloudflare que sencillamente está lejos: es una cuestión de enrutamiento y peering, no una propiedad del destino. La geografía tampoco lo explica: Falkenstein y Núremberg se quedan en 4–6 ms, mientras que Fráncfort, a un par de cientos de kilómetros, está por debajo de 1 ms. La diferencia entre ciudades alemanas es de peering, no de distancia."
+          ja: "1.1.1.1 は anycast なので、この測定で実際に測っているのは「最寄りの Cloudflare 拠点までの距離」です。バッファローの HostPapa のネットワークは、単に遠くにある Cloudflare のエッジにつながってしまいます。これはルーティングと peering の問題であり、対象側の性質ではありません。地理的な位置でも説明がつきません。ファルケンシュタインとニュルンベルクが 4～6 ms にとどまる一方、数百キロ離れたフランクフルトは 1 ms 未満です。ドイツの都市間の差を生んでいるのは距離ではなく peering です。"
+          de: "1.1.1.1 ist anycast, gemessen wird also eigentlich die „Entfernung zum nächstgelegenen Cloudflare-Standort“. Das HostPapa-Netz in Buffalo landet bei einer Cloudflare-Edge, die schlicht weit entfernt ist – eine Frage von Routing und Peering, keine Eigenschaft des Ziels. Auch die Geografie erklärt das nicht: Falkenstein und Nürnberg liegen bei 4–6 ms, während Frankfurt, ein paar hundert Kilometer entfernt, unter 1 ms bleibt. Der Unterschied zwischen den deutschen Städten liegt am Peering, nicht an der Distanz."
+          ko: "1.1.1.1은 anycast이므로, 이 측정값은 사실상 \"가장 가까운 Cloudflare 거점까지의 거리\"입니다. 버펄로에 있는 HostPapa의 네트워크는 그저 멀리 떨어진 Cloudflare 엣지로 연결됩니다. 이는 라우팅과 peering의 문제이지 대상의 속성이 아닙니다. 지리로도 설명되지 않습니다. 팔켄슈타인과 뉘른베르크는 4~6 ms인 반면, 거기서 200~300 km 떨어진 프랑크푸르트는 1 ms 미만입니다. 독일 도시들 사이의 격차는 거리가 아니라 peering에서 비롯됩니다."
+          pl: "1.1.1.1 to adres anycast, więc pomiar to tak naprawdę „odległość do najbliższego punktu Cloudflare”. Sieć HostPapa w Buffalo trafia na węzeł brzegowy Cloudflare, który po prostu jest daleko — to kwestia routingu i peeringu, a nie właściwość celu. Geografia też tego nie tłumaczy: Falkenstein i Norymberga mają 4–6 ms, a oddalony o kilkaset kilometrów Frankfurt poniżej 1 ms. Różnica między niemieckimi miastami wynika z peeringu, nie z odległości."
+          pt-br: "1.1.1.1 é anycast, então o que se mede de fato é a \"distância até o ponto da Cloudflare mais próximo\". A rede da HostPapa em Buffalo cai em uma borda da Cloudflare que simplesmente fica longe — um fato de roteamento e peering, não uma propriedade do alvo. A geografia também não explica: Falkenstein e Nuremberg ficam em 4–6 ms, enquanto Frankfurt, a uns duzentos quilômetros dali, fica abaixo de 1 ms. A diferença entre as cidades alemãs é peering, não distância."
+          pt-pt: "1.1.1.1 é anycast, pelo que a medição é, na verdade, a «distância até ao ponto da Cloudflare mais próximo». A rede da HostPapa em Buffalo vai parar a um nó de edge da Cloudflare que está simplesmente longe — uma questão de encaminhamento e de peering, não uma propriedade do destino. A geografia também não o explica: Falkenstein e Nuremberga ficam-se pelos 4–6 ms, enquanto Frankfurt, a umas duas centenas de quilómetros, está abaixo de 1 ms. A diferença entre as cidades alemãs deve-se ao peering, não à distância."
         confidence: 10
         reference:
           - docs/2-measurement/01-rtt-by-location/en.md

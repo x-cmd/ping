@@ -4,16 +4,37 @@ data:
   - name:
       en: "Jitter, loss, and the shape of the distribution"
       cn: "抖动、丢包与分布的形状"
+      es: "Jitter, pérdida y la forma de la distribución"
+      ja: "ジッター、パケットロス、分布の形"
+      de: "Jitter, Paketverlust und die Form der Verteilung"
+      ko: "지터, 손실, 그리고 분포의 형태"
+      pl: "Jitter, utrata pakietów i kształt rozkładu"
+      pt-br: "Jitter, perda e o formato da distribuição"
+      pt-pt: "Jitter, perda e a forma da distribuição"
     qa:
       - id: why-loss-matters
         question:
           en: "Why show packet loss separately from latency?"
           cn: "为什么丢包率要和时延分开讲？"
+          es: "¿Por qué mostrar la pérdida de paquetes aparte de la latencia?"
+          ja: "パケットロスをレイテンシとは別に表示するのはなぜですか？"
+          de: "Warum den Paketverlust getrennt von der Latenz ausweisen?"
+          ko: "패킷 손실을 지연 시간과 따로 표시하는 이유는 무엇입니까?"
+          pl: "Po co pokazywać utratę pakietów osobno, a nie razem z opóźnieniem?"
+          pt-br: "Por que mostrar a perda de pacotes separada da latência?"
+          pt-pt: "Porquê apresentar a perda de pacotes separadamente da latência?"
         answer:
           en: >
             Because silent loss is the failure mode a latency average hides completely. In the 18-probe measurement, one probe (netcup, Nuremberg) had 100% packet loss and simply never answered — it is not "down", and it contributes nothing to any average. Only an explicit loss figure surfaces it. That is why Globalping returns stats.loss next to stats.avg, and why loss belongs in its own series in any reachability measurement.
           cn: >
             因为静默丢包正是时延均值完全掩盖掉的故障模式。那次 18 探针测量里，有一个探针（Nuremberg 的 netcup）100% 丢包、从来不回包——它并没有「宕机」，对均值也没有任何贡献。只有把丢包率单独列出来，才看得见它。这就是 Globalping 在 stats.avg 之外还返回 stats.loss 的原因，也是任何可达性测量都该把丢包率单列一列的原因。
+          es: "Porque la pérdida silenciosa es el modo de fallo que una media de latencia oculta por completo. En la medición con 18 sondas, una de ellas (netcup, Núremberg) tuvo un 100 % de pérdida de paquetes y simplemente nunca respondió: no está «caída», y no aporta nada a ninguna media. Solo una cifra explícita de pérdida la saca a la luz. Por eso Globalping devuelve stats.loss junto a stats.avg, y por eso la pérdida merece su propia serie en cualquier medición de accesibilidad."
+          ja: "サイレントロスは、レイテンシの平均値では完全に隠れてしまう障害モードだからです。18プローブの測定では、1つのプローブ（netcup、ニュルンベルク）がパケットロス 100% で、一度も応答しませんでした。「ダウン」しているわけではありませんが、どの平均値にも一切反映されません。ロスを数値として明示して初めて表面化します。Globalping が stats.avg と並べて stats.loss を返すのはそのためであり、到達性の測定ではロスを常に独立した系列として扱うべき理由もそこにあります。"
+          de: "Weil stiller Verlust genau die Fehlerart ist, die ein Latenzmittelwert vollständig verbirgt. In der Messung mit 18 Probes hatte eine Probe (netcup, Nürnberg) 100 % Paketverlust und antwortete einfach nie – sie ist nicht „down“ und trägt zu keinem Mittelwert etwas bei. Erst eine explizite Verlustangabe macht das sichtbar. Deshalb liefert Globalping stats.loss neben stats.avg, und deshalb gehört der Verlust bei jeder Erreichbarkeitsmessung in eine eigene Datenreihe."
+          ko: "조용히 발생하는 손실은 지연 시간 평균에 완전히 가려지는 장애 유형이기 때문입니다. 프로브 18개로 측정했을 때, 그중 하나(netcup, 뉘른베르크)는 패킷 손실률이 100%였고 끝내 응답하지 않았습니다. 이 프로브는 \"다운\"된 것이 아니며, 어떤 평균에도 아무런 값을 보태지 않습니다. 손실 수치를 명시적으로 보여 줘야만 드러납니다. Globalping이 stats.avg와 함께 stats.loss를 반환하는 이유가 여기에 있으며, 어떤 도달성 측정에서든 손실을 별도의 계열로 다뤄야 하는 이유이기도 합니다."
+          pl: "Bo cicha utrata pakietów to rodzaj awarii, który średnie opóźnienie całkowicie ukrywa. W pomiarze z 18 sond jedna (netcup, Norymberga) miała 100% utraty pakietów i po prostu ani razu nie odpowiedziała — nie jest „wyłączona”, a do żadnej średniej nic nie wnosi. Na jaw wyciąga ją dopiero jawnie podana wartość utraty. Właśnie dlatego Globalping zwraca stats.loss obok stats.avg i dlatego w każdym pomiarze osiągalności utrata pakietów powinna mieć własną serię danych."
+          pt-br: "Porque a perda silenciosa é o modo de falha que uma média de latência esconde por completo. Na medição com 18 sondas, uma delas (netcup, Nuremberg) teve 100% de perda de pacotes e simplesmente nunca respondeu — ela não está \"fora do ar\" e não contribui em nada para média alguma. Só um número explícito de perda a traz à tona. É por isso que o Globalping retorna stats.loss ao lado de stats.avg, e é por isso que a perda merece uma série própria em qualquer medição de alcançabilidade."
+          pt-pt: "Porque a perda silenciosa é o modo de falha que uma média de latência esconde por completo. Na medição com 18 sondas, uma delas (netcup, Nuremberga) teve 100% de perda de pacotes e pura e simplesmente nunca respondeu — não está «em baixo», e não contribui com nada para média alguma. Só um valor explícito de perda a traz à superfície. É por isso que o Globalping devolve stats.loss a par de stats.avg, e é por isso que a perda deve ter a sua própria série em qualquer medição de acessibilidade."
         confidence: 10
         reference:
           - docs/2-measurement/02-jitter-and-distribution/en.md
